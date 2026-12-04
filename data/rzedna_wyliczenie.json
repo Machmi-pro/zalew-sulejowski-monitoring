@@ -1,32 +1,32 @@
 {
-  "data": "2026-12-02",
-  "poj_aktualna_mln_m3": 35.8,
-  "rzedna_surowa_m_npm": 164.17,
-  "rzedna_wyliczona_m_npm": 164.166,
+  "data": "2026-12-03",
+  "poj_aktualna_mln_m3": 35.5,
+  "rzedna_surowa_m_npm": 164.15,
+  "rzedna_wyliczona_m_npm": 164.144,
   "poza_zakresem_modelu": false,
   "zakres_modelu_mln_m3": [
     31.6,
     74.7
   ],
-  "n_punktow_dopasowania": 100,
+  "n_punktow_dopasowania": 101,
   "stopien_wielomianu": 2,
   "wspolczynniki": [
-    -0.00031645,
-    0.09651275,
-    161.11682388
+    -0.00031631,
+    0.09649398,
+    161.11743086
   ],
-  "zmiana_1d_cm": -1.5,
-  "zmiana_1d_data_bazowa": "2026-12-01",
-  "zmiana_7d_cm": -1.5,
-  "zmiana_7d_data_bazowa": "2026-11-25",
-  "zmiana_14d_cm": 6.6,
-  "zmiana_14d_data_bazowa": "2026-11-18",
-  "zmiana_30d_cm": 5.9,
-  "zmiana_30d_data_bazowa": "2026-11-02",
-  "zmiana_60d_cm": 24.7,
+  "zmiana_1d_cm": -2.3,
+  "zmiana_1d_data_bazowa": "2026-12-02",
+  "zmiana_7d_cm": -3.7,
+  "zmiana_7d_data_bazowa": "2026-11-26",
+  "zmiana_14d_cm": 3.7,
+  "zmiana_14d_data_bazowa": "2026-11-19",
+  "zmiana_30d_cm": 2.9,
+  "zmiana_30d_data_bazowa": "2026-11-03",
+  "zmiana_60d_cm": 22.5,
   "zmiana_60d_data_bazowa": "2026-10-02",
   "zmiana_90d_cm": -24.8,
-  "zmiana_90d_data_bazowa": "2026-09-03",
-  "zmiana_120d_cm": -103.7,
-  "zmiana_120d_data_bazowa": "2026-08-04"
+  "zmiana_90d_data_bazowa": "2026-09-04",
+  "zmiana_120d_cm": -104.0,
+  "zmiana_120d_data_bazowa": "2026-08-05"
 }
