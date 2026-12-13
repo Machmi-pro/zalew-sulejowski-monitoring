@@ -155,3 +155,4 @@
 {"pobrano_utc": "2026-12-11T01:29:18+00:00", "temp_wody_c": 30.0, "temp_powietrza_c": 24.0, "wiatr_ms": 2.0, "ocena_przydatna": null}
 {"pobrano_utc": "2026-12-12T01:27:36+00:00", "temp_wody_c": null, "temp_powietrza_c": null, "wiatr_ms": null, "ocena_przydatna": null}
 {"pobrano_utc": "2026-12-12T23:59:56+00:00", "temp_wody_c": 30.0, "temp_powietrza_c": 24.0, "wiatr_ms": 2.0, "ocena_przydatna": null}
+{"pobrano_utc": "2026-12-13T23:43:49+00:00", "temp_wody_c": 30.0, "temp_powietrza_c": 24.0, "wiatr_ms": 2.0, "ocena_przydatna": null}
