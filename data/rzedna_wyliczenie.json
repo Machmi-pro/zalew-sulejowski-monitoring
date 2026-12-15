@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-14",
+  "data": "2026-12-15",
   "poj_aktualna_mln_m3": 37.1,
   "rzedna_surowa_m_npm": 164.27,
   "rzedna_wyliczona_m_npm": 164.262,
@@ -15,18 +15,18 @@
     0.09646341,
     161.11860538
   ],
-  "zmiana_1d_cm": 3.6,
-  "zmiana_1d_data_bazowa": "2026-12-11",
-  "zmiana_7d_cm": 9.5,
-  "zmiana_7d_data_bazowa": "2026-12-07",
-  "zmiana_14d_cm": 6.6,
-  "zmiana_14d_data_bazowa": "2026-11-30",
+  "zmiana_1d_cm": 0.0,
+  "zmiana_1d_data_bazowa": "2026-12-14",
+  "zmiana_7d_cm": 8.8,
+  "zmiana_7d_data_bazowa": "2026-12-08",
+  "zmiana_14d_cm": 8.0,
+  "zmiana_14d_data_bazowa": "2026-12-01",
   "zmiana_30d_cm": 18.4,
   "zmiana_30d_data_bazowa": "2026-11-13",
   "zmiana_60d_cm": 38.8,
-  "zmiana_60d_data_bazowa": "2026-10-15",
-  "zmiana_90d_cm": 15.4,
-  "zmiana_90d_data_bazowa": "2026-09-15",
-  "zmiana_120d_cm": -70.5,
-  "zmiana_120d_data_bazowa": "2026-08-13"
+  "zmiana_60d_data_bazowa": "2026-10-16",
+  "zmiana_90d_cm": 17.7,
+  "zmiana_90d_data_bazowa": "2026-09-16",
+  "zmiana_120d_cm": -58.4,
+  "zmiana_120d_data_bazowa": "2026-08-17"
 }
