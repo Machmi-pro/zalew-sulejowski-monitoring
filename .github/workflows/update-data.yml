@@ -3,10 +3,14 @@ name: Aktualizacja danych zbiornika Sulejów
 on:
   schedule:
     # UWAGA: godziny są w UTC!
-    # 07:00 / 08:00 / 09:00 UTC = 09:00 / 10:00 / 11:00 czasu polskiego latem (CEST)
-    #                           = 08:00 / 09:00 / 10:00 czasu polskiego zimą (CET)
-    - cron: '00 06 * * *'
+    # 11:47 UTC = 12:47 czasu polskiego zimą (CET) / 13:47 latem (CEST)
+    # Minuta :47 celowo nie jest pełną godziną - o :00 GitHub mocno opóźnia lub pomija przebiegi.
+    - cron: '47 11 * * *'
   workflow_dispatch: {}
+
+concurrency:
+  group: aktualizacja-sulejow
+  cancel-in-progress: false
 
 permissions:
   contents: write
