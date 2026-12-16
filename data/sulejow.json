@@ -1904,5 +1904,19 @@
     "napelnienie_procent": 49.4,
     "data": "2026-12-15",
     "zrodlo_url": "https://www.gov.pl/attachment/26b74375-0e2a-46da-b54d-dd1196fb2c04"
+  },
+  {
+    "odplyw_m3s": 11.0,
+    "doplyw_m3s": 14.2,
+    "poj_aktualna_mln_m3": 37.3,
+    "poj_normalna_mln_m3": 75.1,
+    "poj_max_mln_m3": 84.3,
+    "rezerwa_wymagana_mln_m3": 9.2,
+    "rezerwa_aktualna_mln_m3": 47.1,
+    "rezerwa_procent": 511,
+    "rzedna_m_npm": 164.28,
+    "napelnienie_procent": 49.7,
+    "data": "2026-12-16",
+    "zrodlo_url": "https://www.gov.pl/attachment/dcf82c32-51dd-41f8-a7ab-753bb1c9ad7c"
   }
 ]
