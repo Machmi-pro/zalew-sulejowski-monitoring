@@ -373,6 +373,18 @@
     font-family:'SF Mono','Menlo',monospace; font-size:0.78rem;
   }
 
+  /* informacja o nowym roku i archiwum */
+  .year-note{
+    border:1px solid var(--panel-border); border-left:4px solid var(--tide);
+    border-radius:10px; padding:0.9rem 1.25rem; margin-bottom:2rem;
+    font-size:0.95rem; line-height:1.5;
+  }
+  .year-note p{ margin:0; }
+  .year-note p:not([hidden]) + p{ margin-top:0.35rem; }
+  .year-note a{ color:var(--tide); }
+  /* przed pierwszym pomiarem w roku chowamy elementy, które wymagają danych */
+  body.no-data .needs-data{ display:none; }
+
 /* menu */
   .site-switcher{
     display:flex;
@@ -452,6 +464,7 @@
   <details class="archive-dropdown">
     <summary>Archiwum <span class="archive-caret">▾</span></summary>
     <div class="archive-menu">
+      <a href="sulejow-2026.html">2026</a>
       <a href="sulejow-2025.html">2025</a>
       <a href="sulejow-2024.html">2024</a>
       <!-- kolejne lata dopisujesz tu, np.: -->
@@ -462,7 +475,7 @@
 </nav>
 
 <header>
-  <p class="eyebrow">Zbiornik Sulejów &middot; Pilica &middot; RZGW Warszawa</p>
+  <p class="eyebrow">Zbiornik Sulejów &middot; Pilica &middot; RZGW Warszawa &middot; 2027</p>
   <h1>Zalew Sulejowski — poziom wody</h1>
   <p class="subtitle">
     Dane pochodzą z codziennych komunikatów PGW Wody Polskie.
@@ -471,7 +484,12 @@
 
 <main>
 
-  <div class="status-panel">
+  <div class="year-note">
+    <p id="year-empty" hidden>Pierwsze dane za 2027 rok pojawią się po pierwszym komunikacie PGW Wody Polskie, prawdopodobnie ok. 4 stycznia.</p>
+    <p>Dane z 2026 roku są w zakładce Archiwum: <a href="sulejow-2026.html">zobacz rok 2026</a>.</p>
+  </div>
+
+  <div class="status-panel needs-data">
     <div class="gauge-wrap">
       <div class="gauge" id="gauge">
         <div class="gauge-line" id="line-max"><span>Vmax</span></div>
@@ -564,8 +582,8 @@
   -->
   <!-- =================== /NOWA SEKCJA: warunki kąpieliskowe ===================== -->
 
-  <section>
-    <h2>Pojemność w czasie
+  <section class="needs-data">
+    <h2>Pojemność w 2027 roku
       <span class="range-toggle" id="range-toggle">
         <button type="button" class="range-btn" data-range="30" id="btn-range-30">30 dni</button>
         <button type="button" class="range-btn" data-range="all" id="btn-range-all">Cały rok</button>
@@ -582,7 +600,7 @@
   </section>
 
   <!-- ===================== NOWA SEKCJA: wyliczenie rzędnej ===================== -->
-  <section id="rzedna-section">
+  <section id="rzedna-section" class="needs-data">
     <h2>Wyliczenie rzędnej</h2>
     <div class="chart-card">
       <div class="rzedna-top">
@@ -607,8 +625,8 @@
   </section>
   <!-- =================== /NOWA SEKCJA: wyliczenie rzędnej ===================== -->
 
-  <section>
-    <h2>Dane źródłowe
+  <section class="needs-data">
+    <h2>Dane źródłowe — 2027
       <span class="range-toggle" id="table-range-toggle">
         <button type="button" class="range-btn" data-range="30" id="btn-table-range-30">30 dni</button>
         <button type="button" class="range-btn" data-range="all" id="btn-table-range-all">Cały rok</button>
@@ -630,11 +648,12 @@
   Źródło: <a href="https://www.gov.pl/web/wody-polskie/sytuacja-hydrologiczna" target="_blank" rel="noopener">PGW Wody Polskie — Sytuacja hydrologiczna</a>.
   Próg krytyczny (45 mln m³) i minimum komfortu (65 mln m³) to wartości robocze ustalone przez autora strony, nie oficjalne progi instrukcji gospodarowania wodą.
   <div style="margin-top:0.75rem;">
-    <img alt="Liczba wyświetleń" src="https://hits.sh/machmi-pro.github.io/zalew-sulejowski-monitoring.svg?style=flat&label=wy%C5%9Bwietle%C5%84&color=1f8f80" style="border:0;vertical-align:middle;">
+    <img alt="Liczba wyświetleń" src="https://hits.sh/machmi-pro.github.io/zalew-sulejowski-monitoring/2027.svg?style=flat&label=wy%C5%9Bwietle%C5%84&color=1f8f80" style="border:0;vertical-align:middle;">
   </div>
 </footer>
 
 <script>
+const ROK = '2027'; // rok pokazywany na stronie głównej
 const CRITICAL = 45;
 const COMFORT = 65;
 const VMAX = 84.3; // pojemność maksymalna zbiornika, do skalowania wskaźnika
@@ -642,7 +661,8 @@ const VMAX = 84.3; // pojemność maksymalna zbiornika, do skalowania wskaźnika
 async function loadData() {
   const res = await fetch('data/sulejow.json?_=' + Date.now());
   if (!res.ok) throw new Error('Nie udało się wczytać danych');
-  return res.json();
+  // plik zawiera pomiary wszystkich lat (potrzebne do wyliczenia rzędnej)
+  return (await res.json()).filter(r => r.data.startsWith(ROK + '-'));
 }
 
 function statusFor(value) {
@@ -853,7 +873,11 @@ function renderZakresMetric() {
 
 loadData()
   .then(rows => {
-    if (!rows.length) throw new Error('Brak danych');
+    if (!rows.length) { // początek roku, jeszcze przed pierwszym komunikatem
+      document.body.classList.add('no-data');
+      document.getElementById('year-empty').hidden = false;
+      return;
+    }
     allRows = rows;
     zakresRzedna = computeZakresRzedna(rows);
     renderZakresMetric();
@@ -1096,7 +1120,7 @@ function renderRzednaMetrics(dane) {
 
   el.innerHTML =
     metric(dane.rzedna_wyliczona_m_npm?.toFixed(2), ' m n.p.m.', 'Rzędna wyliczona') +
-    metric(zakresWartosc, ' m', 'Różnica max−min (2026)', '', 'rzedna-zakres-value') +
+    metric(zakresWartosc, ' m', `Różnica max−min (${ROK})`, '', 'rzedna-zakres-value') +
     metric(z1.text, ' cm', `1 dzień<sup>*</sup> (vs ${dane.zmiana_1d_data_bazowa ?? '—'})`, z1.cls) +
     metric(z7.text, ' cm', `7 dni (vs ${dane.zmiana_7d_data_bazowa ?? '—'})`, z7.cls) +
     metric(z14.text, ' cm', `14 dni (vs ${dane.zmiana_14d_data_bazowa ?? '—'})`, z14.cls) +
